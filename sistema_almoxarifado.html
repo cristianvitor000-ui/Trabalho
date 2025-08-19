@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Almoxarifado</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    input, select { padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 10px; background: #007BFF; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+    th { background: #007BFF; color: #fff; }
+    .search { margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📦 Sistema de Almoxarifado</h1>
+
+    <form id="formProduto">
+      <input type="text" id="nome" placeholder="Nome do Produto" required>
+      <select id="setor" required>
+        <option value="">Selecione o Setor</option>
+        <option>Produção</option>
+        <option>Logística</option>
+        <option>Escritório</option>
+        <option>Manutenção</option>
+      </select>
+      <input type="number" id="peso" placeholder="Peso (kg)" required>
+      <input type="number" id="tamanho" placeholder="Tamanho (m³)" required>
+      <input type="number" id="quantidade" placeholder="Quantidade" required>
+      <button type="submit">Adicionar Produto</button>
+    </form>
+
+    <input type="text" id="busca" class="search" placeholder="🔍 Buscar produto..." onkeyup="buscarProduto()">
+
+    <table id="tabelaProdutos">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Produto</th>
+          <th>Setor</th>
+          <th>Peso (kg)</th>
+          <th>Tamanho (m³)</th>
+          <th>Quantidade</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    let produtos = [];
+    let id = 1;
+
+    document.getElementById("formProduto").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const setor = document.getElementById("setor").value;
+      const peso = document.getElementById("peso").value;
+      const tamanho = document.getElementById("tamanho").value;
+      const quantidade = document.getElementById("quantidade").value;
+
+      const produto = { id: id++, nome, setor, peso, tamanho, quantidade };
+      produtos.push(produto);
+      atualizarTabela();
+
+      document.getElementById("formProduto").reset();
+    });
+
+    function atualizarTabela() {
+      const tbody = document.querySelector("#tabelaProdutos tbody");
+      tbody.innerHTML = "";
+
+      produtos.forEach(p => {
+        const row = `<tr>
+          <td>${p.id}</td>
+          <td>${p.nome}</td>
+          <td>${p.setor}</td>
+          <td>${p.peso}</td>
+          <td>${p.tamanho}</td>
+          <td>${p.quantidade}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function buscarProduto() {
+      const filtro = document.getElementById("busca").value.toLowerCase();
+      const linhas = document.querySelectorAll("#tabelaProdutos tbody tr");
+
+      linhas.forEach(linha => {
+        const texto = linha.textContent.toLowerCase();
+        linha.style.display = texto.includes(filtro) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
